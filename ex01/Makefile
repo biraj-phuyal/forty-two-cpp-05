@@ -1,6 +1,6 @@
 NAME = bureaucrat
-HEADERS = Bureaucrat.hpp
-SRC = main.cpp Bureaucrat.cpp
+HEADERS = Bureaucrat.hpp Form.hpp
+SRC = main.cpp Bureaucrat.cpp Form.cpp
 OBJ_DIR = obj
 OBJ = $(addprefix $(OBJ_DIR)/, $(SRC:.cpp=.o))
 CXX = c++

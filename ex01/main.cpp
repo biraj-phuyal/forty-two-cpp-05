@@ -1,4 +1,5 @@
 #include "Bureaucrat.hpp"
+#include "Form.hpp"
 #include <iostream>
 
 int main()
@@ -6,33 +7,27 @@ int main()
 	try
 	{
 		Bureaucrat alice("Alice", 42);
-		std::cout << alice << std::endl;
-		alice.incrementGrade();
-		std::cout << alice << std::endl;
-		alice.decrementGrade();
-		std::cout << alice << std::endl;
+		Bureaucrat bob("Bob", 100);
+		Form form("Leave request", 42, 21);
+
+		std::cout << form << std::endl;
+		bob.signForm(form);
+		alice.signForm(form);
+		std::cout << form << std::endl;
 	}
 	catch (const std::exception &error)
 	{
 		std::cout << error.what() << std::endl;
+		return 1;
 	}
 
-	const int grades[] = {0, 151, 1, 150};
-	for (int i = 0; i < 4; ++i)
+	try
 	{
-		std::cout << "Testing grade " << grades[i] << std::endl;
-		try
-		{
-			Bureaucrat bob("Bob", grades[i]);
-			if (grades[i] == 1)
-				bob.incrementGrade();
-			else
-				bob.decrementGrade();
-		}
-		catch (const std::exception &error)
-		{
-			std::cout << error.what() << std::endl;
-		}
+		Form invalid("Invalid", 0, 150);
+	}
+	catch (const std::exception &error)
+	{
+		std::cout << error.what() << std::endl;
 	}
 	return 0;
 }

@@ -1,4 +1,5 @@
 #include "Bureaucrat.hpp"
+#include "Form.hpp"
 #include <iostream>
 
 Bureaucrat::Bureaucrat(void) : _name("default"), _grade(150){
@@ -14,14 +15,13 @@ Bureaucrat::Bureaucrat(std::string name, int grade) : _name(name) {
         this->_grade = grade;
 }
 
-Bureaucrat::Bureaucrat(const Bureaucrat &other) {
-    *this = other;
+Bureaucrat::Bureaucrat(const Bureaucrat &other)
+    : _name(other._name), _grade(other._grade) {
 }
 
 Bureaucrat &Bureaucrat::operator=(const Bureaucrat &other) {
     if (this != &other)
     {
-        const_cast<std::string&>(this->_name) = other.getName();
         this->_grade = other._grade;
     }
     return (*this);
@@ -47,7 +47,6 @@ const char* Bureaucrat::GradeTooLowException::what(void) const throw () {
 	return ("Grade too low!");
 }
 
-// TODO 5: incrementGrade() and decrementGrade().
 // A smaller number means a higher rank. Check before changing the grade.
 
 void Bureaucrat::decrementGrade(void) {
@@ -65,6 +64,19 @@ void Bureaucrat::incrementGrade(void) {
 }
 
 std::ostream &operator<<(std::ostream &out, const Bureaucrat &bureaucrat) {
-    out << bureaucrat.getName() << ", grade is: " << bureaucrat.getGrade() << std::endl;
+    out << bureaucrat.getName() << ", bureaucrat grade " << bureaucrat.getGrade() << ".";
     return out;
+}
+
+void Bureaucrat::signForm(Form &form) const {
+    try
+    {
+        form.beSigned(*this);
+        std::cout << _name << " signed " << form.getName() << std::endl;
+    }
+    catch (const std::exception &error)
+    {
+        std::cout << _name << " couldn't sign " << form.getName()
+                  << " because " << error.what() << std::endl;
+    }
 }
