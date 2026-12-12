@@ -1,9 +1,7 @@
 #include "Form.hpp"
 #include "Bureaucrat.hpp"
 
-Form::Form() : _name("default"), _signed(false), _signGrade(150), _executeGrade(150)
-{
-}
+Form::Form() : _name("default"), _signed(false), _signGrade(150), _executeGrade(150) {}
 
 Form::Form(const std::string &name, int signGrade, int executeGrade)
 	: _name(name), _signed(false), _signGrade(signGrade), _executeGrade(executeGrade)
@@ -16,9 +14,7 @@ Form::Form(const std::string &name, int signGrade, int executeGrade)
 
 Form::Form(const Form &other)
 	: _name(other._name), _signed(other._signed),
-	  _signGrade(other._signGrade), _executeGrade(other._executeGrade)
-{
-}
+	  _signGrade(other._signGrade), _executeGrade(other._executeGrade) {}
 
 Form &Form::operator=(const Form &other)
 {
@@ -27,9 +23,7 @@ Form &Form::operator=(const Form &other)
 	return *this;
 }
 
-Form::~Form()
-{
-}
+Form::~Form() {}
 
 const std::string &Form::getName() const
 {
