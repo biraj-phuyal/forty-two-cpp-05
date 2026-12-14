@@ -6,36 +6,30 @@
 
 Intern::Intern() {}
 
-Intern::Intern(const Intern &other)
-{
+Intern::Intern(const Intern &other) {
 	(void)other;
 }
 
-Intern &Intern::operator=(const Intern &other)
-{
+Intern &Intern::operator=(const Intern &other) {
 	(void)other;
 	return *this;
 }
 
 Intern::~Intern() {}
 
-static AForm *createShrubbery(const std::string &target)
-{
+static AForm *createShrubbery(const std::string &target) {
 	return new ShrubberyCreationForm(target);
 }
 
-static AForm *createRobotomy(const std::string &target)
-{
+static AForm *createRobotomy(const std::string &target) {
 	return new RobotomyRequestForm(target);
 }
 
-static AForm *createPardon(const std::string &target)
-{
+static AForm *createPardon(const std::string &target) {
 	return new PresidentialPardonForm(target);
 }
 
-AForm *Intern::makeForm(const std::string &name, const std::string &target) const
-{
+AForm *Intern::makeForm(const std::string &name, const std::string &target) const {
 	const std::string names[] = {
 		"shrubbery creation", "robotomy request", "presidential pardon"
 	};

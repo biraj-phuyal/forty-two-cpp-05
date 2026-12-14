@@ -47,8 +47,6 @@ const char* Bureaucrat::GradeTooLowException::what(void) const throw () {
 	return ("Grade too low!");
 }
 
-// A smaller number means a higher rank. Check before changing the grade.
-
 void Bureaucrat::decrementGrade(void) {
     if (this->_grade + 1 <= 150)
         ++this->_grade;

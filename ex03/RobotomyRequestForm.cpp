@@ -8,8 +8,7 @@ RobotomyRequestForm::RobotomyRequestForm(const std::string &target)
 RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm &other)
 	: AForm(other), _target(other._target) {}
 
-RobotomyRequestForm &RobotomyRequestForm::operator=(const RobotomyRequestForm &other)
-{
+RobotomyRequestForm &RobotomyRequestForm::operator=(const RobotomyRequestForm &other) {
 	if (this != &other)
 	{
 		_target = other._target;
@@ -20,8 +19,7 @@ RobotomyRequestForm &RobotomyRequestForm::operator=(const RobotomyRequestForm &o
 
 RobotomyRequestForm::~RobotomyRequestForm() {}
 
-void RobotomyRequestForm::performAction() const
-{
+void RobotomyRequestForm::performAction() const {
 	std::cout << "Bzzzzzz... DRRRRRR..." << std::endl;
 	if (std::rand() < (RAND_MAX / 2 + 1))
 		std::cout << _target << " has been robotomized successfully." << std::endl;

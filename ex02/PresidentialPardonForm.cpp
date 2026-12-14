@@ -7,8 +7,7 @@ PresidentialPardonForm::PresidentialPardonForm(const std::string &target)
 PresidentialPardonForm::PresidentialPardonForm(const PresidentialPardonForm &other)
 	: AForm(other), _target(other._target) {}
 
-PresidentialPardonForm &PresidentialPardonForm::operator=(const PresidentialPardonForm &other)
-{
+PresidentialPardonForm &PresidentialPardonForm::operator=(const PresidentialPardonForm &other) {
 	if (this != &other)
 	{
 		_target = other._target;
@@ -19,7 +18,6 @@ PresidentialPardonForm &PresidentialPardonForm::operator=(const PresidentialPard
 
 PresidentialPardonForm::~PresidentialPardonForm() {}
 
-void PresidentialPardonForm::performAction() const
-{
+void PresidentialPardonForm::performAction() const {
 	std::cout << _target << " has been pardoned by Zaphod Beeblebrox." << std::endl;
 }
